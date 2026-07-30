@@ -6,7 +6,12 @@ spring:
     name: task-backend
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:taskdb}
+    # sslmode=disable porque el Postgres de docker-compose (imagen postgres:16-alpine) no tiene
+    # SSL habilitado. DB_HOST por defecto es 127.0.0.1 (no "localhost"): en Windows, Java suele
+    # resolver "localhost" primero a IPv6 (::1), y el proxy de puertos de Docker Desktop (vpnkit)
+    # puede resetear esas conexiones IPv6 aunque el puerto este expuesto correctamente
+    # (java.net.SocketException: Connection reset). Forzar IPv4 evita ese problema.
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:taskdb}?sslmode=disable
     username: ${DB_USER:taskuser}
     password: ${DB_PASSWORD:taskpass}
 
