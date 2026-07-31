@@ -1,14 +1,21 @@
 package com.pruebatecnica.taskbackend.domain.model;
 
+import lombok.Getter;
+
 import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Entidad de dominio. No tiene ninguna anotacion de framework (ni JPA ni Jackson): es POJO
- * puro, a proposito, para que la logica de negocio no dependa de detalles de persistencia o
- * de transporte HTTP (arquitectura hexagonal). El mapeo hacia/desde JPA y hacia/desde los DTOs
- * REST vive en la capa de infraestructura.
+ * Entidad de dominio. No tiene ninguna anotacion de framework de persistencia/transporte (ni
+ * JPA ni Jackson): es POJO puro, a proposito, para que la logica de negocio no dependa de
+ * detalles de persistencia o de transporte HTTP (arquitectura hexagonal). El mapeo
+ * hacia/desde JPA y hacia/desde los DTOs REST vive en la capa de infraestructura.
+ *
+ * Usa Lombok solo para los getters (@Getter): el constructor privado, los factory methods
+ * (create/reconstruct) y updateDetails() se dejan escritos a mano porque son logica de
+ * negocio real (como se crea y como se permite mutar una tarea), no boilerplate.
  */
+@Getter
 public class Task {
 
     private final UUID id;
@@ -48,29 +55,5 @@ public class Task {
         this.description = description;
         this.status = status;
         this.updatedAt = Instant.now();
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public TaskStatus getStatus() {
-        return status;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public Instant getUpdatedAt() {
-        return updatedAt;
     }
 }

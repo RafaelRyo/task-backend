@@ -7,6 +7,7 @@ import com.pruebatecnica.taskbackend.infrastructure.adapter.in.web.dto.TaskRespo
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -24,15 +25,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/tasks")
 @Tag(name = "Tareas", description = "Operaciones CRUD sobre tareas")
+@RequiredArgsConstructor
 public class TaskController {
 
     private final TaskUseCase taskUseCase;
     private final TaskWebMapper mapper;
-
-    public TaskController(TaskUseCase taskUseCase, TaskWebMapper mapper) {
-        this.taskUseCase = taskUseCase;
-        this.mapper = mapper;
-    }
 
     @GetMapping
     @Operation(summary = "Listar todas las tareas")

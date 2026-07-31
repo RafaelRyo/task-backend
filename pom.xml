@@ -60,6 +60,15 @@
       <optional>true</optional>
     </dependency>
 
+    <!-- Lombok: genera getters/constructores en clases sin logica de negocio (entidad JPA,
+         beans de inyeccion de dependencias), evitando boilerplate manual. La version la
+         gestiona el BOM de spring-boot-starter-parent, no hace falta fijarla aqui. -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <optional>true</optional>
+    </dependency>
+
     <!-- Tests: JUnit 5, Mockito, AssertJ, MockMvc -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -74,6 +83,14 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <excludes>
+            <exclude>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+            </exclude>
+          </excludes>
+        </configuration>
       </plugin>
     </plugins>
   </build>

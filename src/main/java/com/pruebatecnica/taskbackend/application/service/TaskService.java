@@ -7,6 +7,7 @@ import com.pruebatecnica.taskbackend.domain.model.Task;
 import com.pruebatecnica.taskbackend.domain.model.TaskStatus;
 import com.pruebatecnica.taskbackend.domain.port.in.TaskUseCase;
 import com.pruebatecnica.taskbackend.domain.port.out.TaskRepositoryPort;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,18 +19,18 @@ import java.util.UUID;
  * persistencia (TaskRepositoryPort) y la regla de transicion de estado
  * (StatusTransitionStrategy). Ni el controlador REST ni el adaptador de persistencia conocen
  * estas reglas de negocio: viven aqui, en el centro de la arquitectura hexagonal.
+ *
+ * @RequiredArgsConstructor (Lombok) genera el constructor con los dos campos "final" para
+ * inyeccion de dependencias -- Spring lo sigue usando igual para inyectar por constructor,
+ * solo que ya no lo escribimos a mano.
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class TaskService implements TaskUseCase {
 
     private final TaskRepositoryPort repository;
     private final StatusTransitionStrategy statusTransitionStrategy;
-
-    public TaskService(TaskRepositoryPort repository, StatusTransitionStrategy statusTransitionStrategy) {
-        this.repository = repository;
-        this.statusTransitionStrategy = statusTransitionStrategy;
-    }
 
     @Override
     @Transactional(readOnly = true)

@@ -7,6 +7,10 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -15,9 +19,17 @@ import java.util.UUID;
  * Entidad JPA (adaptador de persistencia). Vive solo en infrastructure: el dominio (Task) no
  * sabe que esta clase existe. El id lo genera el dominio (UUID.randomUUID() en Task.create()),
  * no Hibernate, para que la identidad de la entidad se decida en la capa de negocio.
+ *
+ * Usa Lombok (@Getter, @NoArgsConstructor, @AllArgsConstructor) porque esta clase es, a
+ * proposito, un simple contenedor de datos hacia la tabla "tasks" sin ninguna logica de
+ * negocio (esa vive en el dominio, Task.java) -- es exactamente el tipo de clase donde
+ * Lombok elimina boilerplate sin esconder nada importante.
  */
 @Entity
 @Table(name = "tasks")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor
 public class TaskJpaEntity {
 
     @Id
@@ -38,42 +50,4 @@ public class TaskJpaEntity {
 
     @Column(nullable = false)
     private Instant updatedAt;
-
-    /** Requerido por JPA/Hibernate. */
-    protected TaskJpaEntity() {
-    }
-
-    public TaskJpaEntity(UUID id, String title, String description, TaskStatus status,
-                          Instant createdAt, Instant updatedAt) {
-        this.id = id;
-        this.title = title;
-        this.description = description;
-        this.status = status;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public TaskStatus getStatus() {
-        return status;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public Instant getUpdatedAt() {
-        return updatedAt;
-    }
 }
