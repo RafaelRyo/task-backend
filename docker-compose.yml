@@ -17,5 +17,23 @@ services:
       timeout: 5s
       retries: 5
 
+  # UI web para inspeccionar la base de datos durante pruebas. Se conecta a "postgres" (nombre
+  # del servicio, resuelto dentro de la red interna de docker-compose) en vez de 127.0.0.1, asi
+  # que no cruza la frontera Windows<->WSL2 -- solo el navegador -> pgAdmin (HTTP) cruza esa
+  # frontera, lo cual es mucho mas confiable que el protocolo binario de Postgres.
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: task-backend-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@taskbackend.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   task-db-data:
