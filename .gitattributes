@@ -1,0 +1,6 @@
+# Fuerza LF en el wrapper de Maven sin importar la config de autocrlf de Windows.
+# Sin esto, git en Windows (core.autocrlf=true) convierte el shebang (#!/bin/sh)
+# a CRLF al hacer checkout, y el script deja de ejecutarse en Linux/WSL/zsh
+# ("bad interpreter: /bin/sh^M: no such file or directory").
+mvnw text eol=lf
+*.sh text eol=lf
